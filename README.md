@@ -15,8 +15,8 @@ L'enregistrement des lives est disponible sur la chaine de VOD : https://www.you
 
 ## 2025
 
-- [2025/index.md](index 2025)
+- [index 2025](2025/index.md)
 
 ## 2026
 
-- [2026/index.md](index 2026)
+- [index 2026](2026/index.md)

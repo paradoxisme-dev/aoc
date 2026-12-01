@@ -17,3 +17,11 @@ les finchier .bak(x).py donne des solution qui ont été abandonner.
 L'enregistrement des lives est disponible sur la chaine de VOD : https://www.youtube.com/@paradoxismeVOD
 
 ## 2026
+
+### Jour 1
+
+#### partie 1
+
+#### partie 2
+
+### Jour 2
