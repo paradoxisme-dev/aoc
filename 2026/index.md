@@ -2,9 +2,6 @@
 
 Mes proposition de code pour l'advent of code streamer en direct sur twitch (https://www.twitch.tv/paradev).
 
-Bilan jour par jour avec explication sur twitch:
-- première session : 21 décembre 2025
-
 ⚠️ Les inputs sont différentes pour chaques personnes.
 
 Pour chaque jour, il y a au moins:
