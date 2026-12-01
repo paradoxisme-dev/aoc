@@ -6,7 +6,7 @@ Mes proposition de code pour l'advent of code streamer en direct sur twitch (htt
 
 Pour chaque jour, il y a au moins:
 - main.py qui donne la réponse de la partie 1,
-- main.py qui donne la réponse de la partie 2,
+- main2.py qui donne la réponse de la partie 2,
 - input.txt l'entrée du problème.
 
 les finchier .bak(x).py donne des solution qui ont été abandonner.
