@@ -21,4 +21,10 @@ L'enregistrement des lives est disponible sur la chaine de VOD : https://www.you
 
 #### partie 2
 
+Mê code que la partie 1, mais avec un tri en sens opposé.
+
 ### Jour 2
+
+#### partie 1
+
+#### partie 2
