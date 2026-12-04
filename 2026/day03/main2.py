@@ -24,27 +24,26 @@ class Forest:
             return False
         return coord[0] in self._tree_coords[coord[1]]
 
-    def get_retate_square_coord(self, coord: tuple, delta: int, delta_y):
-        return (
-            (coord[0]+(delta-delta_y), coord[1]+delta_y),
-            (coord[0]+(delta-2*delta_y), coord[1]+delta_y+(delta-delta_y)),
-            (coord[0]-delta_y, coord[1]+(delta-delta_y))
-        )
+    def get_retate_square_coord(self, coord: tuple, delta: int, delta_x):
+        delta_y = delta - delta_x
+        coord2 = (coord[0]+delta_x, coord[1]+delta_y)
+        coord3 = (coord2[0]-delta_y, coord2[1]+delta_x)
+        coord4 = (coord3[0]-delta_x, coord3[1]-delta_y)
+        return (coord2, coord3, coord4)
 
     def nb_retate_square_with(self, coord:tuple) -> int:
         nb_square = 0
-        for try_delta in range(1, self.len_x-coord[0]):
+        for try_delta in range(1, self.len_x*2):
             if self.coord_out((coord[0], coord[1]+try_delta)):
                 break
-            print(f'nb_square = {nb_square}\n({coord[0]}, {coord[1]}), try_delta: {try_delta}')
-            for delta_y in range(try_delta+1):
+            for delta_x in range(1, try_delta+1):
+                coord_corners = self.get_retate_square_coord(coord, try_delta, delta_x)
                 if (
-                    self.is_tree((coord[0]+(try_delta-delta_y), coord[1]+delta_y)) and
-                    self.is_tree((coord[0]+(try_delta-2*delta_y), coord[1]+delta_y+(try_delta-delta_y))) and
-                    self.is_tree((coord[0]-delta_y, coord[1]+(try_delta-delta_y)))
+                    self.is_tree(coord_corners[0]) and
+                    self.is_tree(coord_corners[1]) and
+                    self.is_tree(coord_corners[2])
                 ):
                     nb_square += 1
-                    print()
         return nb_square
 
     def count_nb_retate_square(self) -> int:
@@ -54,5 +53,5 @@ class Forest:
                     nb_square += self.nb_retate_square_with((x_current, y_current))
         return nb_square
 
-forest = Forest('input2_ex5.txt')
+forest = Forest('input.txt')
 print(forest.count_nb_retate_square())
