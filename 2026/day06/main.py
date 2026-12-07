@@ -59,19 +59,36 @@ def main():
     edge_length = 0
     prev_light = Light.light_dict[Light.corners[0]]
     current_light = prev_light
+    edge = [current_light.light_id]
+    for corner in Light.corners:
+        print(f'corener id = {corner}')
     while True:
         for try_light in current_light.connection:
             if try_light.is_edge and try_light != prev_light:
                 edge_length += 1
-                next_light = try_light
+                prev_light = current_light
+                current_light = try_light
+                edge.append(current_light.light_id)
                 break
-        if next_light.is_corner:
+        if current_light.is_corner:
             break
-    print(f'edge length = {edge_length}')
-    for corner in Light.corners:
-        print(f'corener id = {corner}')
-    for in_edge in Light.in_edges:
-        print(f'inedge id = {in_edge}')
+    print(f'edge length = {len(edge)}')
+    print(f'edge = {edge}')
+    current_line = edge
+    old_line = current_line
+    for _ in range(len(edge)//2+1):
+        next_line = []
+        for light in current_line:
+            light = Light.light_dict[light]
+            for sub_light in light.connection:
+                if sub_light.light_id not in light.connection and sub_light.light_id not in old_line:
+                    next_line.append(sub_light.light_id)
+                    break
+        old_line = current_line
+        current_line = next_line
+    print(f'current_light = {current_light.light_id}')
+    print(f'next_line = {next_line}')
+    print(f'next_line_midle = {next_line[len(next_line)//2]}')
 
 if __name__ == "__main__":
     main()
