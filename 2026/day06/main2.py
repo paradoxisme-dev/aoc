@@ -1,8 +1,12 @@
+import numpy as np
+
+
 class Light:
     light_dict = {}
     corners = []
     in_edges = []
     square: list[list[int]] = [[0]]
+    T = None
 
     def __init__(self, light_id:  int):
         Light.light_dict[light_id] = self
@@ -30,6 +34,34 @@ class Light:
     @property
     def is_corner(self):
         return self._id in Light.corners
+
+    @property
+    def square_coord(self):
+        for line_nb, line in enumerate(Light.square):
+            if self._id in line:
+                return [line_nb, line.index(self._id)]
+
+    @property
+    def coord(self):
+        p = self.square_coord
+        p_h = np.array([p[0], p[1], 1.0])
+        out = (p_h @ Light.T)[:2]          # ← was: Light.T @ p_h
+        return (np.round(out)).astype(int)
+
+    @classmethod
+    def build_coord_translator(cls):
+        light1 = cls.light_dict[1].square_coord
+        print(f'square_coord1 = {light1}')
+        light2 = cls.light_dict[2].square_coord
+        print(f'square_coord2 = {light2}')
+        light3 = cls.light_dict[3].square_coord
+        print(f'square_coord3 = {light3}')
+        A = np.array([light1, light2, light3], dtype=int)
+        B = np.array([[47,30], [29,59], [56,35]], dtype=int)
+        # B = np.array([[11,20], [10,22], [12,20]], dtype=int)
+        A_h = np.hstack([A.astype(float), np.ones((3, 1))])
+        B_h = np.hstack([B.astype(float), np.ones((3, 1))])
+        cls.T = np.linalg.inv(A_h) @ B_h
 
     @classmethod
     def build_square(cls):
@@ -100,7 +132,9 @@ def main():
                 new_ligth1.add_connection(new_ligth2)
                 new_ligth2.add_connection(new_ligth1)
         Light.build_square()
-        print(Light.square)
+        Light.build_coord_translator()
+        print(Light.light_dict[2026].coord)
+        # print(Light.light_dict[7].coord)
 
 if __name__ == "__main__":
     main()
