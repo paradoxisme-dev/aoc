@@ -39,6 +39,15 @@ class Light:
                 if self.light_id in Light.in_edges:
                     Light.in_edges.remove(self.light_id)
 
+
+class FalseLight:
+    def __init__(self, light_id):
+        self.light_id = light_id
+
+    @property
+    def is_edge(self):
+        return False
+
 def main():
     with open('input.txt') as file:
         for line in file:
@@ -76,19 +85,24 @@ def main():
     print(f'edge = {edge}')
     current_line = edge
     old_line = current_line
-    for _ in range(len(edge)//2+1):
+    current_middle = FalseLight(current_line[len(current_line)//2])
+    middle_list = [current_middle.light_id]
+    while not current_middle.is_edge:
         next_line = []
         for light in current_line:
             light = Light.light_dict[light]
             for sub_light in light.connection:
-                if sub_light.light_id not in light.connection and sub_light.light_id not in old_line:
+                if (sub_light.light_id not in current_line) and (sub_light.light_id not in old_line):
                     next_line.append(sub_light.light_id)
                     break
         old_line = current_line
         current_line = next_line
+        current_middle = Light.light_dict[current_line[len(current_line)//2]]
+        middle_list.append(current_middle.light_id)
     print(f'current_light = {current_light.light_id}')
     print(f'next_line = {next_line}')
-    print(f'next_line_midle = {next_line[len(next_line)//2]}')
+    print(f'middle_list = {middle_list}')
+    print(f'next_line_midle = {middle_list[len(middle_list)//2]}')
 
 if __name__ == "__main__":
     main()
